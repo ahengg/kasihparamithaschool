@@ -79,6 +79,18 @@
         transform: scale(1.05);
       }
 
+      /* Preview video statis (hanya menampilkan satu frame) */
+      .video-thumb {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+        background: #000;
+      }
+
       .video-play-icon {
         position: absolute;
         top: 50%;
@@ -112,6 +124,7 @@
         padding: 20px;
         transform: translateY(100%);
         transition: transform 0.3s ease;
+        z-index: 3;
       }
 
       .single-gallery:hover .thumb-content-box {
@@ -377,6 +390,96 @@
         <div class="container">
           <div class="row">
 
+            <!-- NOTES, KALAU GALERI DALAM BENTUK VIDEO. DI SCREENSHOOT DULU BUAT THUMBNAIL NYA -->
+            <!-- ===== TAHUN AJARAN 2026/2027 ===== -->
+            <div style="margin: clamp(20px, 5vw, 40px) auto; max-width: 90%;">
+              <p style="font-family: 'Montserrat', sans-serif; color: #2c3e50; margin-bottom: 15px; text-align: center;"><b>Tahun Ajaran 2026/2027</b></p>
+              <hr style="border: none; height: 2px; background: linear-gradient(to right, rgba(0,0,0,0.2), #000 30%, #000 70%, rgba(0,0,0,0.2)); margin: 0;">
+            </div>
+
+            <!-- index 25 -->
+            <div class="col-lg-8 col-md-6">
+              <div class="single-gallery" onclick="openLightbox(25)">
+                <div class="gallery-img" style="background-image: url('assetkps/Gallery/2026-2027/ClassActivity/ClassActivity6.jpeg'); min-height: 400px; background-size: cover; background-position: center;"></div>
+                <div class="thumb-content-box">
+                  <div class="thumb-content"><h3>Class Activity</h3></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- index 26 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="single-gallery" onclick="openLightbox(26)">
+                <div class="gallery-img" style="background-image: url('assetkps/Gallery/2026-2027/ThumbnailVideo/ClassActivity1_thumbnail.png'); min-height: 400px; background-size: cover; background-position: center;">
+                  <div class="video-play-icon"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="thumb-content-box">
+                  <div class="thumb-content"><h3>Class Activity</h3></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- index 27 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="single-gallery" onclick="openLightbox(27)">
+                <div class="gallery-img" style="background-image: url('assetkps/Gallery/2026-2027/ThumbnailVideo/ClassActivity2_thumbnail.png'); min-height: 400px; background-size: cover; background-position: center;">
+                  <div class="video-play-icon"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="thumb-content-box">
+                  <div class="thumb-content"><h3>Class Activity</h3></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- index 28 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="single-gallery" onclick="openLightbox(28)">
+                <div class="gallery-img" style="background-image: url('assetkps/Gallery/2026-2027/ThumbnailVideo/ClassActivity3_thumbnail.png'); min-height: 400px; background-size: cover; background-position: center;">
+                  <div class="video-play-icon"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="thumb-content-box">
+                  <div class="thumb-content"><h3>Class Activity</h3></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- index 29 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="single-gallery" onclick="openLightbox(29)">
+                <div class="gallery-img" style="background-image: url('assetkps/Gallery/2026-2027/ThumbnailVideo/ParentTeaching_thumbnail.png'); min-height: 400px; background-size: cover; background-position: center;">
+                  <div class="video-play-icon"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="thumb-content-box">
+                  <div class="thumb-content"><h3>Parents Teaching</h3></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- index 30 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="single-gallery" onclick="openLightbox(30)">
+                <div class="gallery-img" style="background-image: url('assetkps/Gallery/2026-2027/ThumbnailVideo/ClassActivity4_thumbnail.png'); min-height: 400px; background-size: cover; background-position: center;">
+                  <div class="video-play-icon"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="thumb-content-box">
+                  <div class="thumb-content"><h3>Class Activity</h3></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- index 31 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="single-gallery" onclick="openLightbox(31)">
+                <div class="gallery-img" style="background-image: url('assetkps/Gallery/2026-2027/ThumbnailVideo/ClassActivity5_thumbnail.png'); min-height: 400px; background-size: cover; background-position: center;">
+                  <div class="video-play-icon"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="thumb-content-box">
+                  <div class="thumb-content"><h3>Class Activity</h3></div>
+                </div>
+              </div>
+            </div>
+
+
             <!-- ===== TAHUN AJARAN 2025/2026 ===== -->
             <div style="margin: clamp(20px, 5vw, 40px) auto; max-width: 90%;">
               <p style="font-family: 'Montserrat', sans-serif; color: #2c3e50; margin-bottom: 15px; text-align: center;"><b>Tahun Ajaran 2025/2026</b></p>
@@ -394,7 +497,7 @@
                 </div>
               </div>
             </div>
-
+            
             <!-- index 1 -->
             <div class="col-lg-4 col-md-6">
               <div class="single-gallery" onclick="openLightbox(1)">
@@ -850,6 +953,43 @@
           type: "image",
           src: "assetkps/Gallery/2021-2022/CookingClass/CookingClass1.png",
           caption: "Cooking Class",
+        },
+
+        // ===== 2026/2027 (index 25–31) =====
+        {
+          type: "image",
+          src: "assetkps/Gallery/2026-2027/ClassActivity/classActivity6.jpeg",
+          caption: "Class Activity",
+        },
+        {
+          type: "video",
+          src: "assetkps/Gallery/2026-2027/ClassActivity/ClassActivity1.mp4",
+          caption: "Class Activity",
+        },
+        {
+          type: "video",
+          src: "assetkps/Gallery/2026-2027/ClassActivity/ClassActivity2.mp4",
+          caption: "Class Activity",
+        },
+        {
+          type: "video",
+          src: "assetkps/Gallery/2026-2027/ClassActivity/ClassActivity3.mp4",
+          caption: "Class Activity",
+        },
+        {
+          type: "video",
+          src: "assetkps/Gallery/2026-2027/ParentsTeaching/parentsTeaching.mp4",
+          caption: "Parents Teaching",
+        },
+        {
+          type: "video",
+          src: "assetkps/Gallery/2026-2027/ClassActivity/ClassActivity4.mp4",
+          caption: "Class Activity",
+        },
+        {
+          type: "video",
+          src: "assetkps/Gallery/2026-2027/ClassActivity/ClassActivity5.mp4",
+          caption: "Class Activity",
         },
       ];
 
