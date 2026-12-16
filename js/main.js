@@ -117,5 +117,120 @@
             }
         }
     });
+
+    //path video dan thumbnail
+    // ---------------------------------------------------------------
+    var VIDEO_FOLDER  = 'assetkps/VideoHome/';  // path folder video, contoh: 'assetkps/Home/' (akhiri dengan /)
+    var VIDEO_FULL    = 'VideoHomeKPS.mp4';  // nama file video, contoh: 'video.mp4' (dipakai untuk hover DAN saat diklik)
+    var VIDEO_POSTER  = 'ThumbnailHomeKPS.png';  // nama file gambar thumbnail (boleh dikosongkan), contoh: 'poster.jpg'
+    var HOVER_LOOP    = false; // false = video jalan sekali lalu berhenti, true = diulang terus selama kursor di atasnya
+    // ---------------------------------------------------------------
+
+    // About video: preview saat hover, klik untuk buka video penuh
+    (function () {
+        var card = document.getElementById('aboutVideo');
+        var modal = document.getElementById('kpsVideoModal');
+        if (!card || !modal) return;
+
+        var preview = card.querySelector('.about-video-preview');
+        var full = document.getElementById('kpsVideoFull');
+        var closeBtn = modal.querySelector('.kps-video-close');
+        var canHover = window.matchMedia('(hover: hover)').matches;
+
+        // Video tampil hanya kalau path sudah diisi
+        if (!VIDEO_FOLDER || !VIDEO_FULL) {
+            card.style.display = 'none';
+            return;
+        }
+
+        var thumb = card.querySelector('.about-video-thumb');
+
+        // Video yang sama dipakai untuk hover (tanpa suara) dan modal (dengan suara)
+        var videoSrc = VIDEO_FOLDER + VIDEO_FULL;
+        preview.src = videoSrc;
+        preview.muted = true;
+        preview.loop = HOVER_LOOP;
+        var fullLoaded = false;
+
+        // Cadangan: kalau thumbnail kosong/gagal dimuat, tampilkan frame pertama video
+        function showFirstFrame() {
+            thumb.style.display = 'none';
+            preview.preload = 'metadata';
+            preview.src = videoSrc + '#t=0.5';
+        }
+
+        if (VIDEO_POSTER) {
+            full.poster = VIDEO_FOLDER + VIDEO_POSTER;
+            thumb.addEventListener('error', showFirstFrame);
+            thumb.src = VIDEO_FOLDER + VIDEO_POSTER;
+        } else {
+            showFirstFrame();
+        }
+
+        // Kalau tidak diulang, tombol play muncul lagi setelah video selesai
+        preview.addEventListener('ended', function () {
+            card.classList.remove('is-playing');
+        });
+
+        function startPreview() {
+            var p = preview.play();
+            if (p && p.catch) p.catch(function () {});
+            card.classList.add('is-playing');
+        }
+
+        function stopPreview() {
+            preview.pause();
+            preview.currentTime = 0;
+            card.classList.remove('is-playing');
+        }
+
+        function openModal() {
+            stopPreview();
+            if (!fullLoaded) {
+                full.src = videoSrc;
+                fullLoaded = true;
+            }
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            var p = full.play();
+            if (p && p.catch) p.catch(function () {});
+        }
+
+        function closeModal() {
+            full.pause();
+            full.currentTime = 0;
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            card.focus();
+        }
+
+        // Desktop: hover untuk preview
+        if (canHover) {
+            card.addEventListener('mouseenter', startPreview);
+            card.addEventListener('mouseleave', stopPreview);
+            card.addEventListener('focus', startPreview);
+            card.addEventListener('blur', stopPreview);
+        }
+        // HP/tablet: tidak ada hover dan tidak autoplay (hemat kuota),
+        // yang tampil hanya poster, ketuk untuk membuka video.
+
+        card.addEventListener('click', openModal);
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openModal();
+            }
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+        });
+    })();
     
 })(jQuery);

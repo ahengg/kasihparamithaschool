@@ -552,50 +552,73 @@
       <!-- About Start -->
       <div class="container-xxl py-5">
         <div class="container">
-          <div
-            class="mx-auto mb-5 wow fadeInUp"
-            data-wow-delay="0.1s"
-            style="max-width: 900px"
-          >
-            <h1
-              class="mb-4 text-center"
-              data-en="About Kasih Paramitha School"
-              data-id="Tentang Kasih Paramitha School"
-            >
-              About Kasih Paramitha School
-            </h1>
-            <p
-              class="about-Kasih"
-              data-en="&lt;b&gt;Established in 2016 under the Vidya Parahita Foundation, Kasih Paramitha School is located in West Tarakan, North Kalimantan and focuses on early childhood education.&lt;/b&gt;"
-              data-id="&lt;b&gt;Didirikan pada 2016 di bawah Yayasan Vidya Parahita, Kasih Paramitha School berlokasi di Tarakan Barat, Kalimantan Utara dan berfokus pada pendidikan anak usia dini.&lt;/b&gt;"
-            >
-              <b
-                >Established in 2016 under the Vidya Parahita Foundation, Kasih
-                Paramitha School is located in West Tarakan, North Kalimantan
-                and focuses on early childhood education.</b
+          <div class="about-panel">
+          <div class="row g-5 align-items-center">
+            <!-- Teks -->
+            <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.1s">
+              <h1
+                class="mb-4 text-start"
+                data-en="About Kasih Paramitha School"
+                data-id="Tentang Kasih Paramitha School"
               >
-            </p>
-            <p
-              class="about-Kasih"
-              data-en="&lt;b&gt;Our approach encourages curiosity and creativity through hands-on, theme-based learning inspired fun-based methodologies.&lt;/b&gt;"
-              data-id="&lt;b&gt;Pendekatan kami mendorong rasa ingin tahu dan kreativitas melalui pembelajaran berbasis tema dan aktivitas langsung yang menyenangkan.&lt;/b&gt;"
-            >
-              <b
-                >Our approach encourages curiosity and creativity through
-                hands-on, theme-based learning inspired fun-based
-                methodologies.</b
+                About Kasih Paramitha School
+              </h1>
+              <p
+                class="about-Kasih"
+                data-en="&lt;b&gt;Established in 2016 under the Vidya Parahita Foundation, Kasih Paramitha School is located in West Tarakan, North Kalimantan and focuses on early childhood education.&lt;/b&gt;"
+                data-id="&lt;b&gt;Didirikan pada 2016 di bawah Yayasan Vidya Parahita, Kasih Paramitha School berlokasi di Tarakan Barat, Kalimantan Utara dan berfokus pada pendidikan anak usia dini.&lt;/b&gt;"
               >
-            </p>
-            <p
-              class="about-Kasih"
-              data-en="&lt;b&gt;English is the primary language of instruction, enriched with Mandarin and Bahasa Indonesia.&lt;/b&gt;"
-              data-id="&lt;b&gt;Bahasa Inggris adalah bahasa pengantar utama, diperkaya dengan Bahasa Mandarin dan Bahasa Indonesia.&lt;/b&gt;"
-            >
-              <b
-                >English is the primary language of instruction, enriched with
-                Mandarin and Bahasa Indonesia.</b
+                <b
+                  >Established in 2016 under the Vidya Parahita Foundation,
+                  Kasih Paramitha School is located in West Tarakan, North
+                  Kalimantan and focuses on early childhood education.</b
+                >
+              </p>
+              <p
+                class="about-Kasih"
+                data-en="&lt;b&gt;Our approach encourages curiosity and creativity through hands-on, theme-based learning inspired fun-based methodologies.&lt;/b&gt;"
+                data-id="&lt;b&gt;Pendekatan kami mendorong rasa ingin tahu dan kreativitas melalui pembelajaran berbasis tema dan aktivitas langsung yang menyenangkan.&lt;/b&gt;"
               >
-            </p>
+                <b
+                  >Our approach encourages curiosity and creativity through
+                  hands-on, theme-based learning inspired fun-based
+                  methodologies.</b
+                >
+              </p>
+              <p
+                class="about-Kasih"
+                data-en="&lt;b&gt;English is the primary language of instruction, enriched with Mandarin and Bahasa Indonesia.&lt;/b&gt;"
+                data-id="&lt;b&gt;Bahasa Inggris adalah bahasa pengantar utama, diperkaya dengan Bahasa Mandarin dan Bahasa Indonesia.&lt;/b&gt;"
+              >
+                <b
+                  >English is the primary language of instruction, enriched with
+                  Mandarin and Bahasa Indonesia.</b
+                >
+              </p>
+            </div>
+
+            <!-- Video -->
+            <div class="col-lg-5 wow fadeInUp" data-wow-delay="0.3s">
+              <div
+                class="about-video"
+                id="aboutVideo"
+                role="button"
+                tabindex="0"
+                aria-label="Putar video Kasih Paramitha School"
+              >
+                <video
+                  class="about-video-preview"
+                  muted
+                  playsinline
+                  preload="none"
+                ></video>
+                <img class="about-video-thumb" alt="" />
+                <span class="about-video-play" aria-hidden="true">
+                  <i class="bi bi-play-fill"></i>
+                </span>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </div>
@@ -743,6 +766,14 @@
         </div>
       </div>
       <!-- Footer End -->
+
+      <!-- Video Modal -->
+      <div class="kps-video-modal" id="kpsVideoModal" aria-hidden="true">
+        <button type="button" class="kps-video-close" aria-label="Tutup video">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+        <video id="kpsVideoFull" controls playsinline preload="none"></video>
+      </div>
 
       <!-- Back to Top -->
       <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
